@@ -1,0 +1,435 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up — CampusConnect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'lavender-accent': '#C084FC',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'success-container': '#14532D',
+        'on-success-container': '#BBF7D0',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'warning-container': '#78350F',
+        'on-warning-container': '#FEF3C7',
+        'info': '#38BDF8',
+        'on-info': '#082F49',
+        'info-container': '#0C4A6E',
+        'on-info-container': '#E0F2FE',
+        'light-primary': '#6E28B7',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#8B44D6',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-fixed': '#F1DCFF',
+        'light-on-primary-fixed': '#2A0054',
+        'light-secondary': '#655579',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EADDFB',
+        'light-on-secondary-container': '#211532',
+        'light-tertiary': '#814D5C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFD9E2',
+        'light-on-tertiary-container': '#340C1A',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F5FC',
+        'light-on-background': '#1D1A22',
+        'light-surface': '#F9F5FC',
+        'light-surface-dim': '#DCD6E2',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3EEF7',
+        'light-surface-container': '#EDE7F2',
+        'light-surface-container-high': '#E7E1EC',
+        'light-surface-container-highest': '#E0DAE6',
+        'light-on-surface': '#1D1A22',
+        'light-surface-variant': '#E6DFEC',
+        'light-on-surface-variant': '#494452',
+        'light-outline': '#7A7383',
+        'light-outline-variant': '#CFC7D8',
+        'light-inverse-surface': '#322E37',
+        'light-inverse-on-surface': '#F5EFF9',
+        'light-inverse-primary': '#DDB8FF',
+        'dark-primary': '#DDB8FF',
+        'dark-on-primary': '#490081',
+        'dark-primary-container': '#C084FC',
+        'dark-on-primary-container': '#2B0050',
+        'dark-secondary': '#D8BCF0',
+        'dark-on-secondary': '#3C2751',
+        'dark-secondary-container': '#58426E',
+        'dark-on-secondary-container': '#EAD8FA',
+        'dark-tertiary': '#F2B8C6',
+        'dark-on-tertiary': '#4C2530',
+        'dark-tertiary-container': '#663B46',
+        'dark-on-tertiary-container': '#FFD9E2',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#161219',
+        'dark-on-background': '#E9E0EA',
+        'dark-surface': '#161219',
+        'dark-surface-dim': '#161219',
+        'dark-surface-bright': '#3D3741',
+        'dark-surface-container-lowest': '#100D14',
+        'dark-surface-container-low': '#1E1A21',
+        'dark-surface-container': '#221E25',
+        'dark-surface-container-high': '#2D2830',
+        'dark-surface-container-highest': '#38333B',
+        'dark-on-surface': '#E9E0EA',
+        'dark-surface-variant': '#4C4452',
+        'dark-on-surface-variant': '#CEC3D3',
+        'dark-outline': '#978D9D',
+        'dark-outline-variant': '#4C4452',
+        'dark-inverse-surface': '#E9E0EA',
+        'dark-inverse-on-surface': '#322E37',
+        'dark-inverse-primary': '#7D3AC7',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Libre Bodoni"', 'sans-serif'],
+        'headline': ['"Libre Bodoni"', 'sans-serif'],
+        'title': ['"Alata"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Alata"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .tile-pop { transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease; }
+    .tile-pop:hover { transform: translateY(-4px) scale(1.012); border-color: rgba(221, 184, 255, 0.55); box-shadow: 0 12px 28px rgba(192, 132, 252, 0.16); }
+    #cursorGlow { background: radial-gradient(560px circle at var(--cx, -999px) var(--cy, -999px), rgba(221, 184, 255, 0.095), rgba(192, 132, 252, 0.03) 40%, transparent 70%); }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div id="cursorGlow" aria-hidden="true" class="pointer-events-none fixed inset-0 z-40 opacity-0 transition-opacity duration-300"></div>
+
+  <div class="min-h-[1024px] flex flex-col justify-between p-4 sm:p-6 lg:p-8" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Minimal Auth Header -->
+    <header class="w-full max-w-5xl mx-auto flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hub</span>
+        </div>
+        <span class="font-headline text-headline-sm text-dark-on-surface">CampusConnect</span>
+      </a>
+      <a href="/login" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface hover:border-dark-primary font-body text-label-md transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+        <span>Back to Sign In</span>
+      </a>
+    </header>
+
+    <!-- Centered Sign Up Card -->
+    <main class="flex-1 flex items-center justify-center py-8">
+      <section class="tile-pop w-full max-w-md bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-6 sm:p-8 shadow-xl flex flex-col gap-6">
+        <div class="flex flex-col gap-1.5 text-center">
+          <h1 class="font-headline text-headline-lg text-dark-on-surface text-balance">Create Account</h1>
+          <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">Join CampusConnect to discover, organize, or manage university events.</p>
+        </div>
+
+        <form id="signUpForm" class="flex flex-col gap-4" novalidate>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-body text-label-md text-dark-on-surface">Full Name</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">person</span>
+              <input id="fullName" type="text" required autocomplete="name" placeholder="Maya Lin" class="w-full pl-10 pr-3.5 py-2.5 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-on-surface-variant font-body text-body-md focus:outline-none focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary">
+            </div>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-body text-label-md text-dark-on-surface">Email</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">mail</span>
+              <input id="email" type="email" required autocomplete="email" placeholder="maya.lin@campus.edu" class="w-full pl-10 pr-3.5 py-2.5 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-on-surface-variant font-body text-body-md focus:outline-none focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary">
+            </div>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-body text-label-md text-dark-on-surface">Password</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">lock</span>
+              <input id="password" type="password" required autocomplete="new-password" placeholder="Create a password" class="w-full pl-10 pr-10 py-2.5 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-on-surface-variant font-body text-body-md focus:outline-none focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary">
+              <button type="button" data-toggle="password" aria-label="Show password" class="pwd-toggle absolute right-3 text-dark-on-surface-variant hover:text-dark-on-surface flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="confirmPassword" class="font-body text-label-md text-dark-on-surface">Re-enter Password</label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">lock_reset</span>
+              <input id="confirmPassword" type="password" required autocomplete="new-password" placeholder="Re-enter your password" class="w-full pl-10 pr-10 py-2.5 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-on-surface-variant font-body text-body-md focus:outline-none focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary">
+              <button type="button" data-toggle="confirmPassword" aria-label="Show re-entered password" class="pwd-toggle absolute right-3 text-dark-on-surface-variant hover:text-dark-on-surface flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <p id="passwordError" hidden role="alert" class="font-body text-body-sm text-dark-error flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+              <span>Passwords do not match. Please enter the same password.</span>
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <span id="roleLabel" class="font-body text-label-md text-dark-on-surface">Role</span>
+            <div id="roleDropdown" class="relative">
+              <input type="hidden" id="roleSelect" value>
+              <button type="button" id="roleTrigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="roleLabel roleTriggerText" class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-dark-surface-container-lowest border border-dark-outline-variant hover:border-dark-primary/60 text-left font-body text-body-md focus:outline-none focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary transition-colors duration-state-change flex items-center">
+                <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">badge</span>
+                <span id="roleTriggerText" class="text-dark-on-surface-variant">Select your role...</span>
+                <span id="roleChevron" class="material-symbols-outlined text-[18px] text-dark-on-surface-variant absolute right-3.5 pointer-events-none transition-transform duration-200" aria-hidden="true">expand_more</span>
+              </button>
+
+              <div id="roleMenu" role="listbox" aria-labelledby="roleLabel" hidden class="absolute left-0 right-0 mt-2 z-30 rounded-xl bg-dark-surface-container-low border border-dark-outline-variant p-1.5 shadow-[0_14px_32px_rgba(0,0,0,0.5),0_0_20px_rgba(192,132,252,0.14)] flex flex-col gap-0.5">
+                <button type="button" role="option" data-value="Student" aria-selected="false" class="role-option w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left font-body text-body-md text-dark-on-surface hover:bg-dark-primary/15 hover:text-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary focus:bg-dark-primary/15 transition-colors duration-150">
+                  <span class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-[18px] text-dark-primary/80" aria-hidden="true">school</span>
+                    <span>Student</span>
+                  </span>
+                  <span class="role-check material-symbols-outlined text-[18px] text-dark-primary hidden" aria-hidden="true">check</span>
+                </button>
+                <button type="button" role="option" data-value="Organizer" aria-selected="false" class="role-option w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left font-body text-body-md text-dark-on-surface hover:bg-dark-primary/15 hover:text-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary focus:bg-dark-primary/15 transition-colors duration-150">
+                  <span class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-[18px] text-dark-primary/80" aria-hidden="true">event_available</span>
+                    <span>Organizer</span>
+                  </span>
+                  <span class="role-check material-symbols-outlined text-[18px] text-dark-primary hidden" aria-hidden="true">check</span>
+                </button>
+              </div>
+            </div>
+            <p id="roleError" hidden role="alert" class="font-body text-body-sm text-dark-error flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+              <span>Please choose a role from the dropdown menu.</span>
+            </p>
+          </div>
+
+          <div class="pt-2 flex flex-col gap-3">
+            <button id="registerBtn" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-dark-primary-container text-dark-on-primary-container hover:bg-dark-primary font-body text-label-lg shadow-sm transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">how_to_reg</span>
+              <span>Register</span>
+            </button>
+            <p class="text-center font-body text-body-sm text-dark-on-surface-variant">
+              Already have an account?
+              <a href="/login" class="text-dark-primary hover:underline">Sign In</a>
+            </p>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="w-full max-w-5xl mx-auto text-center">
+      <p class="font-body text-body-sm text-dark-on-surface-variant">CampusConnect · University Event Discovery &amp; Management</p>
+    </footer>
+  </div>
+
+  <!-- Toast -->
+  <div id="toastBanner" hidden class="fixed bottom-5 right-5 z-50 bg-dark-inverse-surface text-dark-inverse-on-surface px-4 py-3 rounded-md shadow-lg flex items-center gap-3 max-w-sm">
+    <span class="material-symbols-outlined text-[20px] text-dark-inverse-primary" aria-hidden="true">check_circle</span>
+    <span id="toastMessage" class="font-body text-body-md"></span>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('signUpForm');
+      const pwd = document.getElementById('password');
+      const confirmPwd = document.getElementById('confirmPassword');
+      const pwdError = document.getElementById('passwordError');
+      const roleSelect = document.getElementById('roleSelect');
+      const roleDropdown = document.getElementById('roleDropdown');
+      const roleTrigger = document.getElementById('roleTrigger');
+      const roleTriggerText = document.getElementById('roleTriggerText');
+      const roleChevron = document.getElementById('roleChevron');
+      const roleMenu = document.getElementById('roleMenu');
+      const roleOptions = Array.from(document.querySelectorAll('.role-option'));
+      const roleError = document.getElementById('roleError');
+
+      function showToast(msg) {
+        const b = document.getElementById('toastBanner');
+        document.getElementById('toastMessage').textContent = msg;
+        b.hidden = false;
+        clearTimeout(window._t);
+        window._t = setTimeout(() => { b.hidden = true; }, 3500);
+      }
+
+      function validatePasswords() {
+        const mismatch = confirmPwd.value.length > 0 && pwd.value !== confirmPwd.value;
+        pwdError.hidden = !mismatch;
+        confirmPwd.classList.toggle('border-dark-error', mismatch);
+        confirmPwd.classList.toggle('border-dark-outline-variant', !mismatch);
+        return !mismatch && pwd.value.length > 0 && pwd.value === confirmPwd.value;
+      }
+
+      function setMenuOpen(open) {
+        roleMenu.hidden = !open;
+        roleTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        roleChevron.classList.toggle('rotate-180', open);
+        roleTrigger.classList.toggle('border-dark-primary', open);
+      }
+
+      roleTrigger.addEventListener('click', () => {
+        setMenuOpen(roleMenu.hidden);
+      });
+
+      roleOptions.forEach((opt) => {
+        opt.addEventListener('click', () => {
+          const val = opt.dataset.value;
+          roleSelect.value = val;
+          roleTriggerText.textContent = val;
+          roleTriggerText.classList.remove('text-dark-on-surface-variant');
+          roleTriggerText.classList.add('text-dark-on-surface');
+          roleError.hidden = true;
+          roleTrigger.classList.remove('border-dark-error');
+          roleTrigger.classList.add('border-dark-outline-variant');
+
+          roleOptions.forEach((item) => {
+            const selected = item === opt;
+            item.setAttribute('aria-selected', selected ? 'true' : 'false');
+            item.classList.toggle('bg-dark-primary/15', selected);
+            item.classList.toggle('text-dark-primary', selected);
+            item.querySelector('.role-check').classList.toggle('hidden', !selected);
+          });
+
+          setMenuOpen(false);
+          roleTrigger.focus();
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!roleDropdown.contains(e.target)) {
+          setMenuOpen(false);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !roleMenu.hidden) {
+          setMenuOpen(false);
+          roleTrigger.focus();
+        }
+      });
+
+      pwd.addEventListener('input', validatePasswords);
+      confirmPwd.addEventListener('input', validatePasswords);
+
+      document.querySelectorAll('.pwd-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.toggle);
+          const icon = btn.querySelector('.material-symbols-outlined');
+          const isPwd = target.type === 'password';
+          target.type = isPwd ? 'text' : 'password';
+          icon.textContent = isPwd ? 'visibility_off' : 'visibility';
+        });
+      });
+
+      let signupInFlight = false;
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (signupInFlight) return;
+        const full_name = document.getElementById('fullName').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const role = roleSelect.value;
+        if (!full_name || !email || !role) { showToast('Enter your name and email, then choose Student or Organizer.'); return; }
+        if (!validatePasswords()) { pwdError.hidden = false; confirmPwd.focus(); return; }
+        signupInFlight = true;
+        const submitButton = form.querySelector('button[type="submit"]');
+        if (submitButton) submitButton.disabled = true;
+        try {
+          const response = await fetch('/auth/signup', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({full_name,email,password:pwd.value,role})});
+          const body = await response.json();
+          if (!response.ok) {
+            const message = body.error || 'Account creation failed.';
+            showToast(/email rate limit exceeded|over_email_send_rate_limit/i.test(message)
+              ? 'Supabase has temporarily limited signup emails for this project. Wait for the limit to reset, or ask the project owner to configure custom SMTP in Supabase Auth.'
+              : message);
+            return;
+          }
+          if (body.message) showToast(body.message);
+          setTimeout(() => { location.href = body.next || '/login'; }, body.message ? 900 : 0);
+        } catch (error) {
+          showToast('Could not reach the server. Check your connection and try again.');
+        } finally {
+          signupInFlight = false;
+          if (submitButton) submitButton.disabled = false;
+        }
+      });
+
+      const glow = document.getElementById('cursorGlow');
+      document.addEventListener('mousemove', (e) => {
+        glow.style.setProperty('--cx', e.clientX + 'px');
+        glow.style.setProperty('--cy', e.clientY + 'px');
+        glow.style.opacity = '1';
+      }, { passive: true });
+      document.addEventListener('mouseleave', () => { glow.style.opacity = '0'; });
+    })();
+  </script>
+
+
+</body></html>
