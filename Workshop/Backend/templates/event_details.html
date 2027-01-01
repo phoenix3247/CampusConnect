@@ -182,12 +182,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="hidden sm:inline font-headline text-headline-sm text-dark-on-surface">Event Details</span>
       </div>
       <div class="flex items-center gap-3">
-        <div class="hidden sm:flex items-center bg-dark-surface-container p-1 rounded border border-dark-outline-variant" role="group" aria-label="Switch user role">
-          <button type="button" data-role="student" class="role-btn px-2.5 py-1 rounded-sm font-body text-label-sm bg-dark-primary-container text-dark-on-primary-container shadow-sm">Student</button>
-          <button type="button" data-role="organizer" class="role-btn px-2.5 py-1 rounded-sm font-body text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface">Organizer</button>
-          <button type="button" data-role="admin" class="role-btn px-2.5 py-1 rounded-sm font-body text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface">Admin</button>
-        </div>
-        <div class="w-8 h-8 rounded-full bg-dark-secondary-container text-dark-on-secondary-container flex items-center justify-center font-body text-label-sm">ML</div>
+
+        <a href="/profile" aria-label="Open profile" class="w-8 h-8 rounded-full bg-dark-secondary-container text-dark-on-secondary-container flex items-center justify-center font-body text-label-sm hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary">{{ current_user.initials if current_user and current_user.initials else 'U' }}</a>
       </div>
     </header>
 
@@ -333,19 +329,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (!eventId) { showToast('This event could not be found.'); return; }
         if (registered) { showToast('Cancellation is not available in the current API.'); return; }
         fetch('/api/registrations', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({event_id:eventId})})
-          .then(async response => { const body=await response.json(); if (response.status === 401 && body.login_url) { location.href = body.login_url; return; } if (!response.ok) throw new Error(body.error || 'Registration failed'); location.reload(); })
+          .then(async response => { const text=await response.text(); let body={}; try { body=text ? JSON.parse(text) : {}; } catch { throw new Error('The server returned an unexpected response. Please try again.'); } if (response.status === 401 && body.login_url) { location.href = body.login_url; return; } if (!response.ok) throw new Error(body.error || 'Registration failed'); location.reload(); })
           .catch(error => showToast(error.message));
         return;
       });
 
       document.getElementById('shareEventBtn').disabled = true;
-      document.querySelectorAll('.role-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const r = btn.dataset.role;
-          showToast(`Switched to ${r} role`);
-        });
-      });
-    })();
+})();
   </script>
 
 

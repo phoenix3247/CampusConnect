@@ -180,12 +180,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </a>
       </div>
       <div class="flex items-center gap-3">
-        <div class="hidden sm:flex items-center bg-dark-surface-container-low p-1 rounded border border-dark-outline-variant">
-          <button type="button" data-role="student" class="role-btn px-2.5 py-1 rounded-sm font-body text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface">Student</button>
-          <button type="button" data-role="organizer" class="role-btn px-2.5 py-1 rounded-sm font-body text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface">Organizer</button>
-          <button type="button" data-role="admin" class="role-btn px-2.5 py-1 rounded-sm font-body text-label-sm bg-dark-primary-container text-dark-on-primary-container shadow-sm">Admin</button>
-        </div>
-        <div class="w-8 h-8 rounded-full bg-dark-secondary-container text-dark-on-secondary-container flex items-center justify-center font-body text-label-sm">EV</div>
+
+        <a href="/profile" aria-label="Open profile" class="w-8 h-8 rounded-full bg-dark-secondary-container text-dark-on-secondary-container flex items-center justify-center font-body text-label-sm hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary">{{ current_user.initials if current_user and current_user.initials else 'U' }}</a>
       </div>
     </header>
 
@@ -285,14 +281,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         document.getElementById(id).addEventListener('input', render);
         document.getElementById(id).addEventListener('change', render);
       });
-      document.querySelectorAll('.role-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const r = btn.dataset.role;
-          showToast(`Switched to ${r} role`);
-        });
-      });
-
-      const glow = document.getElementById('cursorGlow');
+const glow = document.getElementById('cursorGlow');
       document.addEventListener('mousemove', (e) => {
         glow.style.setProperty('--cx', e.clientX + 'px');
         glow.style.setProperty('--cy', e.clientY + 'px');

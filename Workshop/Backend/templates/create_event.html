@@ -181,12 +181,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="hidden sm:inline font-headline text-headline-sm text-dark-on-surface">Create New Event</span>
       </div>
       <div class="flex items-center gap-3">
-        <div class="hidden sm:flex items-center bg-dark-surface-container-low p-1 rounded border border-dark-outline-variant">
-          <button type="button" data-role="student" class="role-btn px-2.5 py-1 rounded-sm font-body text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface">Student</button>
-          <button type="button" data-role="organizer" class="role-btn px-2.5 py-1 rounded-sm font-body text-label-sm bg-dark-primary-container text-dark-on-primary-container shadow-sm">Organizer</button>
-          <button type="button" data-role="admin" class="role-btn px-2.5 py-1 rounded-sm font-body text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface">Admin</button>
-        </div>
-        <div class="w-8 h-8 rounded-full bg-dark-secondary-container text-dark-on-secondary-container flex items-center justify-center font-body text-label-sm">JP</div>
+
+        <a href="/profile" aria-label="Open profile" class="w-8 h-8 rounded-full bg-dark-secondary-container text-dark-on-secondary-container flex items-center justify-center font-body text-label-sm hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary">{{ current_user.initials if current_user and current_user.initials else 'U' }}</a>
       </div>
     </header>
 
@@ -212,15 +208,36 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <input id="evTitle" type="text" required maxlength="180" class="w-full px-3.5 py-2.5 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-body text-body-md focus:outline-none focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary">
           </label>
           <label class="flex flex-col gap-1.5">
+            <span class="font-body text-label-md text-dark-on-surface">Category</span>
+            <input id="evCategory" name="category" type="text" list="eventCategoryOptions" required maxlength="80" placeholder="e.g. Technology" class="w-full px-3.5 py-2.5 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-body text-body-md focus:outline-none focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary">
+            <datalist id="eventCategoryOptions">
+              <option value="Technology"></option>
+              <option value="Career &amp; Networking"></option>
+              <option value="Sustainability"></option>
+              <option value="Arts &amp; Culture"></option>
+              <option value="Wellness &amp; Sports"></option>
+            </datalist>
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-body text-label-md text-dark-on-surface">Event Start Date</span>
+              <input id="evStartDate" name="start_date" type="date" required class="w-full px-3.5 py-2.5 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-body text-body-md tabular-nums focus:outline-none focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-body text-label-md text-dark-on-surface">Event End Date</span>
+              <input id="evEndDate" name="end_date" type="date" required class="w-full px-3.5 py-2.5 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-body text-body-md tabular-nums focus:outline-none focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary">
+            </label>
+          </div>
+          <label class="flex flex-col gap-1.5">
             <span class="font-body text-label-md text-dark-on-surface">Capacity</span>
             <input id="evCapacity" type="number" min="1" max="2000000000" required class="w-full px-3.5 py-2.5 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-body text-body-md tabular-nums focus:outline-none focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary">
           </label>
           <div class="flex flex-col gap-2">
-            <span class="font-body text-label-md text-dark-on-surface">Event Banner (JPG, PNG, or WebP; max 5 MB)</span>
+            <span class="font-body text-label-md text-dark-on-surface">Event Banner (JPG or PNG; max 2 MB)</span>
             <label class="tile-pop border-2 border-dashed border-dark-outline-variant rounded-md p-6 flex flex-col items-center justify-center gap-2 bg-dark-surface-container-lowest hover:border-dark-primary cursor-pointer transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[28px] text-dark-primary" aria-hidden="true">cloud_upload</span>
               <span id="bannerFileLabel" class="font-body text-label-md text-dark-on-surface">Choose a banner image</span>
-              <input id="bannerUpload" name="banner" type="file" accept="image/jpeg,image/png,image/webp" required class="sr-only">
+              <input id="bannerUpload" name="banner" type="file" accept="image/jpeg,image/png" required class="sr-only">
             </label>
             <img id="bannerPreview" alt="Selected event banner preview" hidden class="max-h-64 rounded-md object-contain">
           </div>
@@ -250,6 +267,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         window._t = setTimeout(() => { b.hidden = true; }, 3500);
       }
 
+      const startDateInput = document.getElementById('evStartDate');
+      const endDateInput = document.getElementById('evEndDate');
+      startDateInput.addEventListener('change', () => {
+        endDateInput.min = startDateInput.value;
+        if (endDateInput.value && endDateInput.value < startDateInput.value) endDateInput.value = startDateInput.value;
+      });
+      endDateInput.addEventListener('change', () => {
+        startDateInput.max = endDateInput.value;
+      });
+
       const bannerInput = document.getElementById('bannerUpload');
       bannerInput.addEventListener('change', () => {
         const file = bannerInput.files[0];
@@ -268,6 +295,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const data = new FormData();
         data.append('title', document.getElementById('evTitle').value.trim());
         data.append('capacity', document.getElementById('evCapacity').value);
+        data.append('category', document.getElementById('evCategory').value.trim());
+        data.append('start_date', document.getElementById('evStartDate').value);
+        data.append('end_date', document.getElementById('evEndDate').value);
         data.append('banner', bannerInput.files[0]);
         try {
           const response = await fetch('/api/events', {method:'POST', body:data});
@@ -280,15 +310,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           button.disabled = false;
         }
       });
-
-      document.querySelectorAll('.role-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const r = btn.dataset.role;
-          showToast(`Switched to ${r} role`);
-        });
-      });
-
-      const glow = document.getElementById('cursorGlow');
+const glow = document.getElementById('cursorGlow');
       document.addEventListener('mousemove', (e) => {
         glow.style.setProperty('--cx', e.clientX + 'px');
         glow.style.setProperty('--cy', e.clientY + 'px');

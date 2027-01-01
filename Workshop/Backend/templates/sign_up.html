@@ -256,6 +256,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </span>
                   <span class="role-check material-symbols-outlined text-[18px] text-dark-primary hidden" aria-hidden="true">check</span>
                 </button>
+                <button type="button" role="option" data-value="Admin" aria-selected="false" class="role-option w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left font-body text-body-md text-dark-on-surface hover:bg-dark-primary/15 hover:text-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary focus:bg-dark-primary/15 transition-colors duration-150">
+                  <span class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-[18px] text-dark-primary/80" aria-hidden="true">admin_panel_settings</span>
+                    <span>Admin</span>
+                  </span>
+                  <span class="role-check material-symbols-outlined text-[18px] text-dark-primary hidden" aria-hidden="true">check</span>
+                </button>
                 <button type="button" role="option" data-value="Organizer" aria-selected="false" class="role-option w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left font-body text-body-md text-dark-on-surface hover:bg-dark-primary/15 hover:text-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary focus:bg-dark-primary/15 transition-colors duration-150">
                   <span class="flex items-center gap-2.5">
                     <span class="material-symbols-outlined text-[18px] text-dark-primary/80" aria-hidden="true">event_available</span>
@@ -396,7 +403,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const full_name = document.getElementById('fullName').value.trim();
         const email = document.getElementById('email').value.trim();
         const role = roleSelect.value;
-        if (!full_name || !email || !role) { showToast('Enter your name and email, then choose Student or Organizer.'); return; }
+        if (!full_name || !email || !role) { showToast('Enter your name and email, then choose a role.'); return; }
         if (!validatePasswords()) { pwdError.hidden = false; confirmPwd.focus(); return; }
         signupInFlight = true;
         const submitButton = form.querySelector('button[type="submit"]');

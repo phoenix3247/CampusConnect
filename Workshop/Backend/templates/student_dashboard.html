@@ -209,21 +209,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </div>
 
-        <!-- Role Switcher -->
-        <div class="hidden sm:flex items-center bg-dark-surface-container p-1 rounded border border-dark-outline-variant" role="group" aria-label="Switch user role">
-          <button type="button" data-role="student" class="role-btn px-2.5 py-1 rounded-sm font-body text-label-sm bg-dark-primary-container text-dark-on-primary-container shadow-sm transition-colors duration-state-change">Student</button>
-          <button type="button" data-role="organizer" class="role-btn px-2.5 py-1 rounded-sm font-body text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">Organizer</button>
-          <button type="button" data-role="admin" class="role-btn px-2.5 py-1 rounded-sm font-body text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">Admin</button>
-        </div>
-
         <!-- Profile Pill -->
-        <div class="flex items-center gap-2 pl-2 border-l border-dark-outline-variant">
-          <div id="avatarCircle" class="w-8 h-8 rounded-full bg-dark-secondary-container text-dark-on-secondary-container flex items-center justify-center font-body text-label-sm shrink-0">ML</div>
+        <a href="/profile" aria-label="Open profile" class="flex items-center gap-2 pl-2 border-l border-dark-outline-variant text-inherit hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary">
+          <div id="avatarCircle" class="w-8 h-8 rounded-full bg-dark-secondary-container text-dark-on-secondary-container flex items-center justify-center font-body text-label-sm shrink-0">{{ current_user.initials if current_user and current_user.initials else 'U' }}</div>
           <div class="hidden xl:flex flex-col">
-            <span id="profileName" class="font-body text-label-md text-dark-on-surface leading-tight">{{ current_user.email if current_user else 'No user selected' }}</span>
-            <span id="profileRole" class="font-body text-body-sm text-dark-on-surface-variant leading-tight">Student · CS &#39;27</span>
+            <span id="profileName" class="font-body text-label-md text-dark-on-surface leading-tight">{{ current_user.name if current_user and current_user.name else 'N/A' }}</span>
+            <span id="profileRole" class="font-body text-body-sm text-dark-on-surface-variant leading-tight">{{ current_user.role if current_user and current_user.role else 'N/A' }}</span>
           </div>
-        </div>
+        </a>
       </div>
     </header>
 
@@ -235,16 +228,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Collapsible Sidebar -->
       <aside id="appSidebar" class="fixed lg:static inset-y-0 left-0 z-20 w-64 bg-dark-surface-container-lowest border-r border-dark-outline-variant flex flex-col justify-between transition-transform duration-surface-enter -translate-x-full lg:translate-x-0 min-h-[1024px] shrink-0 pt-16 lg:pt-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
         <div class="p-4 flex flex-col gap-6">
-          <!-- Mobile Role Switcher -->
-          <div class="sm:hidden flex flex-col gap-1.5">
-            <span class="font-body text-label-sm text-dark-on-surface-variant px-2">Active Role</span>
-            <div class="grid grid-cols-3 bg-dark-surface-container p-1 rounded border border-dark-outline-variant">
-              <button type="button" data-role="student" class="role-btn px-2 py-1 rounded-sm font-body text-label-sm bg-dark-primary-container text-dark-on-primary-container">Student</button>
-              <button type="button" data-role="organizer" class="role-btn px-2 py-1 rounded-sm font-body text-label-sm text-dark-on-surface-variant">Organizer</button>
-              <button type="button" data-role="admin" class="role-btn px-2 py-1 rounded-sm font-body text-label-sm text-dark-on-surface-variant">Admin</button>
-            </div>
-          </div>
-
           <nav id="sidebarNav" aria-label="Main navigation" class="flex flex-col gap-1">
             <!-- Populated dynamically by role -->
           </nav>
@@ -252,8 +235,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <div class="p-4 border-t border-dark-outline-variant">
           <div class="p-3 rounded-md bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-1">
-            <span class="font-body text-label-sm text-dark-on-surface">Campus events</span>
-            <span class="font-body text-body-sm text-dark-on-surface-variant">Week 2 · 24 active campus events</span>
+            <span class="font-body text-label-sm text-dark-on-surface">Events in database</span>
+            <span class="font-body text-body-sm text-dark-on-surface-variant">{{ (live_events|length) if events_loaded else 'N/A' }} events available</span>
           </div>
         </div>
       </aside>
@@ -263,15 +246,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Welcome Banner -->
         <section class="tile-pop flex flex-col md:flex-row md:items-center justify-between gap-4 bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-6 shadow-sm">
           <div class="flex flex-col gap-1">
-            <h1 class="font-headline text-headline-lg text-dark-on-surface text-balance">Welcome back, Maya</h1>
-            <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">You have <span class="font-semibold text-dark-primary tabular-nums" id="registeredCountText">3</span> upcoming registered events this month across North and Main Campus.</p>
+            <h1 class="font-headline text-headline-lg text-dark-on-surface text-balance">Welcome back, {{ current_user.name if current_user and current_user.name else 'N/A' }}</h1>
+            <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">You have <span class="font-semibold text-dark-primary tabular-nums" id="registeredCountText">{{ registered_event_ids|length if registrations_loaded else 'N/A' }}</span> registered events.</p>
           </div>
           <div class="flex flex-wrap items-center gap-3 shrink-0">
-            <a href="../my-registrations/MyRegistrations.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-body text-label-lg hover:border-dark-outline transition-colors duration-state-change">
+            <a href="/my-registrations" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-body text-label-lg hover:border-dark-outline transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">confirmation_number</span>
               <span data-design-text-token="label-lg">My Registrations</span>
             </a>
-            <a href="../explore-events/ExploreEvents.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-dark-primary-container text-dark-on-primary-container font-body text-label-lg shadow-sm hover:bg-dark-primary transition-colors duration-state-change">
+            <a href="/explore" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-dark-primary-container text-dark-on-primary-container font-body text-label-lg shadow-sm hover:bg-dark-primary transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">explore</span>
               <span data-design-text-token="label-lg">Explore Events</span>
             </a>
@@ -283,53 +266,53 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="tile-pop bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-5 shadow-sm flex flex-col justify-between gap-3 h-full">
             <header class="flex items-start justify-between gap-3">
               <div>
-                <p class="font-body text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Upcoming Events</p>
-                <h2 class="font-headline text-headline-lg text-dark-on-surface tabular-nums mt-1" data-design-text-token="headline-lg">24</h2>
+                <p class="font-body text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Events Available</p>
+                <h2 id="kpiAvailable" class="font-headline text-headline-lg text-dark-on-surface tabular-nums mt-1" data-design-text-token="headline-lg">{{ live_events|length if events_loaded else 'N/A' }}</h2>
               </div>
               <div class="w-10 h-10 rounded bg-dark-secondary-container text-dark-on-secondary-container flex items-center justify-center shrink-0">
                 <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event</span>
               </div>
             </header>
-            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">6 happening this week</p>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Event dates: N/A</p>
           </article>
 
           <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="tile-pop bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-5 shadow-sm flex flex-col justify-between gap-3 h-full">
             <header class="flex items-start justify-between gap-3">
               <div>
                 <p class="font-body text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">My Registered</p>
-                <h2 id="kpiRegistered" class="font-headline text-headline-lg text-dark-on-surface tabular-nums mt-1" data-design-text-token="headline-lg">3</h2>
+                <h2 id="kpiRegistered" class="font-headline text-headline-lg text-dark-on-surface tabular-nums mt-1" data-design-text-token="headline-lg">{{ registered_event_ids|length if registrations_loaded else 'N/A' }}</h2>
               </div>
               <div class="w-10 h-10 rounded bg-success-container text-on-success-container flex items-center justify-center shrink-0">
                 <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
               </div>
             </header>
-            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Next event date is not stored</p>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Next event date: N/A</p>
           </article>
 
           <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="tile-pop bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-5 shadow-sm flex flex-col justify-between gap-3 h-full">
             <header class="flex items-start justify-between gap-3">
               <div>
                 <p class="font-body text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Recommended</p>
-                <h2 class="font-headline text-headline-lg text-dark-on-surface tabular-nums mt-1" data-design-text-token="headline-lg">4</h2>
+                <h2 class="font-headline text-headline-lg text-dark-on-surface tabular-nums mt-1">N/A</h2>
               </div>
               <div class="w-10 h-10 rounded bg-info-container text-on-info-container flex items-center justify-center shrink-0">
                 <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
               </div>
             </header>
-            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Based on Computer Science</p>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Recommendation data: N/A</p>
           </article>
 
           <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="tile-pop bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-5 shadow-sm flex flex-col justify-between gap-3 h-full">
             <header class="flex items-start justify-between gap-3">
               <div>
-                <p class="font-body text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Attended This Year</p>
-                <h2 class="font-headline text-headline-lg text-dark-on-surface tabular-nums mt-1" data-design-text-token="headline-lg">9</h2>
+                <p class="font-body text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Events Attended</p>
+                <h2 class="font-headline text-headline-lg text-dark-on-surface tabular-nums mt-1">{{ events_attended_count if events_attended_count is not none else 'N/A' }}</h2>
               </div>
               <div class="w-10 h-10 rounded bg-dark-tertiary-container text-dark-on-tertiary-container flex items-center justify-center shrink-0">
                 <span class="material-symbols-outlined text-[20px]" aria-hidden="true">workspace_premium</span>
               </div>
             </header>
-            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">2 workshops, 7 talks</p>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">From registration_info</p>
           </article>
         </section>
 
@@ -337,44 +320,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <section class="flex flex-col gap-3">
           <div class="flex items-center justify-between">
             <h2 class="font-headline text-headline-md text-dark-on-surface">Event Categories</h2>
-            <a href="../explore-events/ExploreEvents.html" class="font-body text-label-md text-dark-primary hover:underline">View all events</a>
+            <a href="/explore" class="font-body text-label-md text-dark-primary hover:underline">View all events</a>
           </div>
-          <div id="categoryFilterBar" class="flex flex-wrap items-center gap-2">
-            <button type="button" data-category="All" class="cat-chip px-3.5 py-1.5 rounded-full bg-dark-primary-container text-dark-on-primary-container font-body text-label-md transition-colors duration-state-change">All Categories</button>
-            <button type="button" data-category="Technology" class="cat-chip px-3.5 py-1.5 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface-variant hover:border-dark-primary/50 hover:text-dark-on-surface font-body text-label-md transition-colors duration-state-change">Technology</button>
-            <button type="button" data-category="Career" class="cat-chip px-3.5 py-1.5 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface-variant hover:border-dark-primary/50 hover:text-dark-on-surface font-body text-label-md transition-colors duration-state-change">Career &amp; Networking</button>
-            <button type="button" data-category="Sustainability" class="cat-chip px-3.5 py-1.5 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface-variant hover:border-dark-primary/50 hover:text-dark-on-surface font-body text-label-md transition-colors duration-state-change">Sustainability</button>
-            <button type="button" data-category="Arts &amp; Culture" class="cat-chip px-3.5 py-1.5 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface-variant hover:border-dark-primary/50 hover:text-dark-on-surface font-body text-label-md transition-colors duration-state-change">Arts &amp; Culture</button>
-            <button type="button" data-category="Wellness" class="cat-chip px-3.5 py-1.5 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface-variant hover:border-dark-primary/50 hover:text-dark-on-surface font-body text-label-md transition-colors duration-state-change">Wellness &amp; Sports</button>
-          </div>
+          <div id="categoryFilterBar" class="flex flex-wrap items-center gap-2"></div>
         </section>
 
         <!-- Upcoming Events Grid -->
         <section class="flex flex-col gap-4">
           <div class="flex items-center justify-between gap-4">
             <div>
-              <h2 class="font-headline text-headline-md text-dark-on-surface">Upcoming &amp; Recommended Events</h2>
-              <p class="font-body text-body-sm text-dark-on-surface-variant">Curated for your major and campus interests.</p>
+              <h2 class="font-headline text-headline-md text-dark-on-surface">Events</h2>
+              <p class="font-body text-body-sm text-dark-on-surface-variant">Event details are loaded from the server.</p>
             </div>
-            <span id="resultsCountLabel" class="font-body text-label-md text-dark-on-surface-variant tabular-nums">Showing 6 events</span>
+            <span id="resultsCountLabel" class="font-body text-label-md text-dark-on-surface-variant tabular-nums">Showing N/A events</span>
           </div>
           <div id="eventsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-stretch">
             <!-- Rendered by JS -->
           </div>
           <div id="emptyEventsState" hidden class="bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-10 text-center flex flex-col items-center gap-3">
             <span class="material-symbols-outlined text-[36px] text-dark-on-surface-variant" aria-hidden="true">event_busy</span>
-            <h3 class="font-body text-title-md text-dark-on-surface">No matching events found</h3>
-            <p class="font-body text-body-sm text-dark-on-surface-variant max-w-md">Try clearing your search query or selecting a different event category.</p>
+            <h3 id="emptyEventsTitle" class="font-body text-title-md text-dark-on-surface">No matching events found</h3>
+            <p id="emptyEventsMessage" class="font-body text-body-sm text-dark-on-surface-variant max-w-md">Try clearing your search query or selecting a different event category.</p>
             <button id="resetFiltersBtn" type="button" class="mt-2 px-4 py-2 rounded bg-dark-primary-container text-dark-on-primary-container font-body text-label-md">Reset Filters</button>
           </div>
         </section>
 
-        <!-- Bottom Two-Column: My Registered Events + Recently Viewed -->
+        <!-- Bottom Two-Column: My Registered Events + More Events -->
         <section class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
           <div class="tile-pop lg:col-span-2 bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-5 shadow-sm flex flex-col gap-4">
             <div class="flex items-center justify-between">
               <h2 class="font-headline text-headline-sm text-dark-on-surface">My Registered Events</h2>
-              <a href="../my-registrations/MyRegistrations.html" class="font-body text-label-md text-dark-primary hover:underline">Manage all</a>
+              <a href="/my-registrations" class="font-body text-label-md text-dark-primary hover:underline">Manage all</a>
             </div>
             <div id="myRegisteredList" class="divide-y divide-dark-outline-variant">
               <!-- Rendered by JS -->
@@ -382,7 +358,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <div class="tile-pop bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-5 shadow-sm flex flex-col gap-4">
-            <h2 class="font-headline text-headline-sm text-dark-on-surface">Recently Viewed</h2>
+              <h2 class="font-headline text-headline-sm text-dark-on-surface">More Events</h2>
             <div id="recentEventsList" class="flex flex-col gap-3"></div>
           </div>
         </section>
@@ -417,45 +393,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     (function () {
       const ROLE_CONFIG = {
         student: {
-          name: {{ (current_user.email if current_user else 'No user selected') | tojson }},
-          roleText: "Student · CS '27",
-          initials: 'ML',
-          home: '../student-dashboard/StudentDashboard.html',
+          name: {{ (current_user.name if current_user and current_user.name else 'N/A') | tojson }},
+          roleText: {{ (current_user.role if current_user and current_user.role else 'N/A') | tojson }},
           nav: [
-            { label: 'Student Dashboard', icon: 'dashboard', href: '../student-dashboard/StudentDashboard.html', active: true },
-            { label: 'Explore Events', icon: 'explore', href: '../explore-events/ExploreEvents.html' },
-            { label: 'Event Details', icon: 'event_note', href: '../event-details/EventDetails.html' },
-            { label: 'My Registrations', icon: 'confirmation_number', href: '../my-registrations/MyRegistrations.html' }
-          ]
-        },
-        organizer: {
-          name: 'No organizer selected',
-          roleText: 'Organizer · Robotics Club',
-          initials: 'JP',
-          home: '../organizer-dashboard/OrganizerDashboard.html',
-          nav: [
-            { label: 'Organizer Dashboard', icon: 'dashboard', href: '../organizer-dashboard/OrganizerDashboard.html' },
-            { label: 'Create Event', icon: 'add_circle', href: '../create-event/CreateEvent.html' },
-            { label: 'Edit Event', icon: 'edit_calendar', href: '../edit-event/EditEvent.html' },
-            { label: 'Participant Management', icon: 'groups', href: '../participant-management/ParticipantManagement.html' }
-          ]
-        },
-        admin: {
-          name: 'No admin selected',
-          roleText: 'Admin · Student Affairs',
-          initials: 'EV',
-          home: '../admin-dashboard/AdminDashboard.html',
-          nav: [
-            { label: 'Admin Dashboard', icon: 'admin_panel_settings', href: '../admin-dashboard/AdminDashboard.html' },
-            { label: 'Event Approvals', icon: 'fact_check', href: '../event-approval-management/EventApprovalManagement.html' },
-            { label: 'User Management', icon: 'manage_accounts', href: '../user-management/UserManagement.html' },
-            { label: 'Reports & Analytics', icon: 'bar_chart', href: '../reports-analytics/ReportsAnalytics.html' }
+            { label: 'Student Dashboard', icon: 'dashboard', href: '/student-dashboard', active: true },
+            { label: 'Explore Events', icon: 'explore', href: '/explore' },
+            { label: 'My Registrations', icon: 'confirmation_number', href: '/my-registrations' }
           ]
         }
       };
 
       const REGISTERED_EVENT_IDS = {{ registered_event_ids | tojson }};
-            const EVENTS = {{ live_events | tojson }}.map(ev => ({...ev, registered: REGISTERED_EVENT_IDS.includes(ev.id)}));
+      const EVENTS_LOADED = {{ events_loaded | tojson }};
+      const REGISTRATIONS_LOADED = {{ registrations_loaded | tojson }};
+      const EVENTS = {{ live_events | tojson }}.map(ev => ({...ev, registered: REGISTERED_EVENT_IDS.includes(ev.id)}));
 
       let activeCategory = 'All';
       let searchQuery = '';
@@ -469,6 +420,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         window._toastTimer = setTimeout(() => { banner.hidden = true; }, 3000);
       }
 
+      function renderCategoryFilters() {
+        const bar = document.getElementById('categoryFilterBar');
+        const categories = [...new Set(EVENTS.map(ev => ev.category).filter(category => category && category !== 'N/A'))];
+        const items = ['All', ...categories];
+        bar.innerHTML = items.map((category, index) => `<button type="button" data-category="${category}" class="cat-chip px-3.5 py-1.5 rounded-full font-body text-label-md transition-colors duration-state-change ${index === 0 ? 'bg-dark-primary-container text-dark-on-primary-container' : 'bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface-variant hover:border-dark-primary/50 hover:text-dark-on-surface'}">${index === 0 ? 'All Categories' : category}</button>`).join('');
+      }
+
       function renderSidebar(role) {
         const cfg = ROLE_CONFIG[role];
         const nav = document.getElementById('sidebarNav');
@@ -480,14 +438,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         `).join('');
         document.getElementById('profileName').textContent = cfg.name;
         document.getElementById('profileRole').textContent = cfg.roleText;
-        document.getElementById('avatarCircle').textContent = cfg.initials;
+        const initials = cfg.name.split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0]).join('').toUpperCase();
+        document.getElementById('avatarCircle').textContent = initials || 'N/A';
 
-        document.querySelectorAll('.role-btn').forEach(btn => {
-          const isMatch = btn.dataset.role === role;
-          btn.className = isMatch
-            ? 'role-btn px-2.5 py-1 rounded-sm font-body text-label-sm bg-dark-primary-container text-dark-on-primary-container shadow-sm transition-colors duration-state-change'
-            : 'role-btn px-2.5 py-1 rounded-sm font-body text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change';
-        });
       }
 
       function renderEvents() {
@@ -500,37 +453,42 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         const grid = document.getElementById('eventsGrid');
         const empty = document.getElementById('emptyEventsState');
-        document.getElementById('resultsCountLabel').textContent = `Showing ${filtered.length} event${filtered.length === 1 ? '' : 's'}`;
+        document.getElementById('resultsCountLabel').textContent = EVENTS_LOADED ? `Showing ${filtered.length} event${filtered.length === 1 ? '' : 's'}` : 'Showing N/A events';
 
         if (filtered.length === 0) {
           grid.innerHTML = '';
           empty.hidden = false;
+          document.getElementById('emptyEventsTitle').textContent = EVENTS_LOADED ? 'No events match this filter' : 'Event data: N/A';
+          document.getElementById('emptyEventsMessage').textContent = EVENTS_LOADED ? 'Try clearing your search query or selecting a different event category.' : 'The server event data could not be loaded.';
         } else {
           empty.hidden = true;
           grid.innerHTML = filtered.map(ev => `
             <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="tile-pop bg-dark-surface-container-low border border-dark-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
               <div class="relative h-44 bg-dark-surface-container overflow-hidden">
-                <img src="${ev.image}" alt="${ev.title}" class="w-full h-full object-cover">
-                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-dark-surface-container-lowest/90 text-dark-on-surface font-body text-label-sm shadow-sm">${ev.category}</span>
+                ${ev.image
+                  ? `<img src="${ev.image}" alt="${ev.title}" class="w-full h-full object-cover">`
+                  : `<div class="w-full h-full flex items-center justify-center p-6 text-center bg-dark-surface-container-high"><span class="font-headline text-title-lg text-dark-on-surface">${ev.title}</span></div>`}
+                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-dark-surface-container-lowest/90 text-dark-on-surface font-body text-label-sm shadow-sm">${ev.category || 'N/A'}</span>
                 ${ev.registered ? `<span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-sm shadow-sm">Registered</span>` : ''}
               </div>
               <div class="p-5 flex-1 flex flex-col gap-3">
                 <header class="flex flex-col gap-1">
                   <h3 class="font-body text-title-md text-dark-on-surface text-balance">${ev.title}</h3>
-                  <p class="font-body text-body-sm text-dark-on-surface-variant">Hosted by ${ev.organizer}</p>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant">Hosted by ${ev.organizer || 'N/A'}</p>
                 </header>
                 <div class="flex flex-col gap-1.5 text-dark-on-surface-variant mt-auto">
+                  <p class="font-body text-body-sm">Status: ${ev.status || 'N/A'}</p>
                   <p class="font-body text-body-sm flex items-center gap-2">
                     <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_today</span>
-                    <span class="tabular-nums">${ev.date} · ${ev.time}</span>
+                    <span class="tabular-nums">${ev.date_range || ev.date || 'Dates not set'}</span>
                   </p>
                   <p class="font-body text-body-sm flex items-center gap-2">
                     <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
-                    <span>${ev.venue}</span>
+                    <span>${ev.venue || 'N/A'}</span>
                   </p>
                   <p class="font-body text-body-sm flex items-center gap-2">
                     <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chair</span>
-                    <span class="tabular-nums">${ev.seatsLeft ?? 'Capacity unavailable'} / ${ev.capacity ?? 'Capacity unavailable'} seats left</span>
+                    <span class="tabular-nums">${ev.seatsLeft ?? 'N/A'} / ${ev.capacity ?? 'N/A'} seats left</span>
                   </p>
                 </div>
               </div>
@@ -545,22 +503,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
 
         const recent = document.getElementById('recentEventsList');
-        if (recent) recent.innerHTML = EVENTS.slice(0, 3).map(ev => `<a href="/events/${ev.id}" class="flex items-center gap-3 p-2.5 rounded hover:bg-dark-surface-container-high">${ev.image ? `<img src="${ev.image}" alt="" class="w-14 h-10 object-cover rounded-sm shrink-0">` : ''}<div class="min-w-0"><p class="font-body text-title-sm truncate">${ev.title}</p><p class="font-body text-body-sm text-dark-on-surface-variant">${ev.date} ? ${ev.venue}</p></div></a>`).join('') || '<p class="font-body text-body-sm text-dark-on-surface-variant">No events available.</p>';
+        if (recent) recent.innerHTML = EVENTS.slice(0, 3).map(ev => `<a href="/events/${ev.id}" class="flex items-center gap-3 p-2.5 rounded hover:bg-dark-surface-container-high">${ev.image ? `<img src="${ev.image}" alt="" class="w-14 h-10 object-cover rounded-sm shrink-0">` : '<span class="w-14 h-10 rounded-sm shrink-0 flex items-center justify-center bg-dark-surface-container text-[10px]">N/A</span>'}<div class="min-w-0"><p class="font-body text-title-sm truncate">${ev.title || 'N/A'}</p><p class="font-body text-body-sm text-dark-on-surface-variant">${ev.date_range || ev.date || 'Dates not set'} / ${ev.venue || 'N/A'}</p></div></a>`).join('') || `<p class="font-body text-body-sm text-dark-on-surface-variant">${EVENTS_LOADED ? 'No events available.' : 'Event data: N/A'}</p>`;
         const regEvents = EVENTS.filter(e => e.registered);
-        document.getElementById('kpiRegistered').textContent = regEvents.length;
-        document.getElementById('registeredCountText').textContent = regEvents.length;
+        document.getElementById('kpiAvailable').textContent = EVENTS_LOADED ? EVENTS.length : 'N/A';
+        document.getElementById('kpiRegistered').textContent = REGISTRATIONS_LOADED ? REGISTERED_EVENT_IDS.length : 'N/A';
+        document.getElementById('registeredCountText').textContent = REGISTRATIONS_LOADED ? REGISTERED_EVENT_IDS.length : 'N/A';
         const regList = document.getElementById('myRegisteredList');
         if (regEvents.length === 0) {
-          regList.innerHTML = '<p class="py-6 text-center font-body text-body-sm text-dark-on-surface-variant">You have no upcoming registrations yet.</p>';
+          regList.innerHTML = `<p class="py-6 text-center font-body text-body-sm text-dark-on-surface-variant">${!REGISTRATIONS_LOADED ? 'Registration data: N/A' : (REGISTERED_EVENT_IDS.length ? 'Registered event details: N/A' : 'You have no registrations.')}</p>`;
         } else {
           regList.innerHTML = regEvents.map(ev => `
             <div class="py-3 flex items-center justify-between gap-4">
               <div class="min-w-0">
                 <p class="font-body text-title-sm text-dark-on-surface truncate">${ev.title}</p>
-                <p class="font-body text-body-sm text-dark-on-surface-variant tabular-nums">${ev.date} · ${ev.venue}</p>
+                <p class="font-body text-body-sm text-dark-on-surface-variant tabular-nums">${ev.date_range || ev.date || 'Dates not set'} / ${ev.venue}</p>
               </div>
               <div class="flex items-center gap-2 shrink-0">
-                <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-sm">Confirmed</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant font-body text-label-sm">Status: N/A</span>
                 <a href="/events/${ev.id}" class="px-2.5 py-1 rounded border border-dark-outline-variant text-dark-on-surface font-body text-label-sm hover:bg-dark-surface-container">Details</a>
               </div>
             </div>
@@ -578,11 +537,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (ev.registered) {
           pendingCancelId = id;
           document.getElementById('confirmTitle').textContent = 'Cancel Registration?';
-          document.getElementById('confirmBody').textContent = `Are you sure you want to release your seat for "${ev.title}" on ${ev.date}?`;
+          document.getElementById('confirmBody').textContent = `Are you sure you want to release your seat for "${ev.title}" on ${ev.date_range || ev.date || 'the event dates'}?`;
           document.getElementById('confirmModal').hidden = false;
         } else {
           fetch('/api/registrations', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({event_id:ev.id})})
-            .then(async response => { const payload=await response.json(); if (response.status === 401 && payload.login_url) { location.href = payload.login_url; return; } if (!response.ok) throw new Error(payload.error || 'Registration failed'); location.reload(); })
+            .then(async response => { const text=await response.text(); let payload={}; try { payload=text ? JSON.parse(text) : {}; } catch { throw new Error('The server returned an unexpected response. Please try again.'); } if (response.status === 401 && payload.login_url) { location.href = payload.login_url; return; } if (!response.ok) throw new Error(payload.error || 'Registration failed'); location.reload(); })
             .catch(error => showToast(error.message));
         }
       });
@@ -636,14 +595,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         renderEvents();
       });
 
-      document.querySelectorAll('.role-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const role = btn.dataset.role;
-          renderSidebar(role);
-          showToast(`Switched to ${role.charAt(0).toUpperCase() + role.slice(1)} role`);
-        });
-      });
-
       // Sidebar & Notifications
       const sidebar = document.getElementById('appSidebar');
       const backdrop = document.getElementById('sidebarBackdrop');
@@ -681,6 +632,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.addEventListener('mouseleave', () => { glow.style.opacity = '0'; });
 
       renderSidebar('student');
+      renderCategoryFilters();
       renderEvents();
     })();
   </script>

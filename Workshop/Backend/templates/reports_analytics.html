@@ -180,12 +180,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </a>
       </div>
       <div class="flex items-center gap-3">
-        <div class="hidden sm:flex items-center bg-dark-surface-container-low p-1 rounded border border-dark-outline-variant">
-          <button type="button" data-role="student" class="role-btn px-2.5 py-1 rounded-sm font-body text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface">Student</button>
-          <button type="button" data-role="organizer" class="role-btn px-2.5 py-1 rounded-sm font-body text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface">Organizer</button>
-          <button type="button" data-role="admin" class="role-btn px-2.5 py-1 rounded-sm font-body text-label-sm bg-dark-primary-container text-dark-on-primary-container shadow-sm">Admin</button>
-        </div>
-        <div class="w-8 h-8 rounded-full bg-dark-secondary-container text-dark-on-secondary-container flex items-center justify-center font-body text-label-sm">EV</div>
+
+        <a href="/profile" aria-label="Open profile" class="w-8 h-8 rounded-full bg-dark-secondary-container text-dark-on-secondary-container flex items-center justify-center font-body text-label-sm hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary">{{ current_user.initials if current_user and current_user.initials else 'U' }}</a>
       </div>
     </header>
 
@@ -233,8 +229,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Category Distribution & Top Events -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <section class="tile-pop bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-4">
-            <h2 class="font-headline text-headline-sm text-dark-on-surface">Registrations by Category</h2>
-            <p class="font-body text-body-md text-dark-on-surface-variant">Category data is not included in the current events table.</p>
+            <div>
+              <h2 class="font-headline text-headline-sm text-dark-on-surface">Registrations by Category</h2>
+              {% if not category_registration_totals_available %}<p class="font-body text-body-sm text-dark-on-surface-variant mt-1">Registration totals are unavailable right now; event counts are still shown.</p>{% endif %}
+            </div>
+            {% if category_stats %}
+              <div class="flex flex-col gap-4">
+                {% for item in category_stats %}
+                  <div class="flex flex-col gap-1.5">
+                    <div class="flex items-baseline justify-between gap-3">
+                      <span class="font-body text-label-lg text-dark-on-surface">{{ item.name }}</span>
+                      <span class="font-body text-body-sm text-dark-on-surface-variant tabular-nums">
+                        {% if category_registration_totals_available %}{{ item.registrations }} registrations / {% endif %}{{ item.event_count }} event{{ '' if item.event_count == 1 else 's' }}
+                      </span>
+                    </div>
+                    <div class="h-2 rounded-full bg-dark-surface-container overflow-hidden" role="img" aria-label="{{ item.name }}: {{ item.registrations }} registrations">
+                      <div class="h-full rounded-full bg-dark-primary-container transition-all" style="width: {{ item.bar_percent }}%"></div>
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+            {% else %}
+              <p class="font-body text-body-md text-dark-on-surface-variant">No events have a category yet.</p>
+            {% endif %}
           </section>
 
           <section class="tile-pop bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-4">
@@ -276,14 +293,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const csv = [['Event','Registrations','Capacity','Status'], ...rows].map(row => row.map(value => `"${String(value ?? '').replaceAll('\"','\"\"')}"`).join(',')).join('\n');
         const link = document.createElement('a'); link.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'})); link.download = 'event-report.csv'; link.click(); URL.revokeObjectURL(link.href);
       });
-      document.querySelectorAll('.role-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const r = btn.dataset.role;
-          showToast(`Switched to ${r} role`);
-        });
-      });
-
-      const glow = document.getElementById('cursorGlow');
+const glow = document.getElementById('cursorGlow');
       document.addEventListener('mousemove', (e) => {
         glow.style.setProperty('--cx', e.clientX + 'px');
         glow.style.setProperty('--cy', e.clientY + 'px');

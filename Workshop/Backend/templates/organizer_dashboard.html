@@ -196,18 +196,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
           <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-dark-primary-container ring-2 ring-dark-surface-container-lowest"></span>
         </button>
-        <div class="hidden sm:flex items-center bg-dark-surface-container-low p-1 rounded border border-dark-outline-variant" role="group" aria-label="Switch user role">
-          <button type="button" data-role="student" class="role-btn px-2.5 py-1 rounded-sm font-body text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface">Student</button>
-          <button type="button" data-role="organizer" class="role-btn px-2.5 py-1 rounded-sm font-body text-label-sm bg-dark-primary-container text-dark-on-primary-container shadow-sm">Organizer</button>
-          <button type="button" data-role="admin" class="role-btn px-2.5 py-1 rounded-sm font-body text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface">Admin</button>
-        </div>
-        <div class="flex items-center gap-2 pl-2 border-l border-dark-outline-variant">
-          <div class="w-8 h-8 rounded-full bg-dark-secondary-container text-dark-on-secondary-container flex items-center justify-center font-body text-label-sm shrink-0">JP</div>
+
+        <a href="/profile" aria-label="Open profile" class="flex items-center gap-2 pl-2 border-l border-dark-outline-variant text-inherit hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary">
+          <div class="w-8 h-8 rounded-full bg-dark-secondary-container text-dark-on-secondary-container flex items-center justify-center font-body text-label-sm shrink-0">{{ current_user.initials if current_user and current_user.initials else 'U' }}</div>
           <div class="hidden xl:flex flex-col">
             <span class="font-body text-label-md text-dark-on-surface leading-tight">{{ current_user.email if current_user else 'No organizer selected' }}</span>
-            <span class="font-body text-body-sm text-dark-on-surface-variant leading-tight">Organizer · Robotics Club</span>
+            <span class="font-body text-body-sm text-dark-on-surface-variant leading-tight">{{ current_user.role if current_user and current_user.role else 'User' }}</span>
           </div>
-        </div>
+        </a>
       </div>
     </header>
 
@@ -425,14 +421,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       document.getElementById('orgSearchInput').addEventListener('input', render);
       document.getElementById('orgStatusFilter').addEventListener('change', render);
-      document.querySelectorAll('.role-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const r = btn.dataset.role;
-          showToast(`Switched to ${r} role`);
-        });
-      });
-
-      const sidebar = document.getElementById('appSidebar');
+const sidebar = document.getElementById('appSidebar');
       const backdrop = document.getElementById('sidebarBackdrop');
       document.getElementById('sidebarToggleBtn').addEventListener('click', () => {
         if (window.innerWidth < 1024) {
